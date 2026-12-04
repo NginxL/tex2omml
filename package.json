@@ -1,6 +1,7 @@
 {
   "name": "tex2omml",
-  "version": "0.2.0",
+  "version": "0.2.1",
+  "mcpName": "io.github.mark-yuken/tex2omml",
   "description": "LaTeX to native, editable Office equations (OMML) for PowerPoint and Word, with an MCP server for AI assistants",
   "main": "./dist/index.js",
   "scripts": {

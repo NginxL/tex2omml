@@ -1,0 +1,45 @@
+name: Equation converts badly
+description: An equation that fails, looks wrong, or can't be edited in PowerPoint or Word
+labels: [bug]
+body:
+  - type: textarea
+    id: latex
+    attributes:
+      label: LaTeX
+      description: The equation exactly as you wrote it.
+      render: latex
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: The error, or what looks wrong. A screenshot helps a lot.
+    validations:
+      required: true
+  - type: dropdown
+    id: app
+    attributes:
+      label: Where you opened it
+      multiple: true
+      options:
+        - PowerPoint (Mac)
+        - PowerPoint (Windows)
+        - PowerPoint (web)
+        - Word (Mac)
+        - Word (Windows)
+        - Word (web)
+        - Other
+  - type: dropdown
+    id: how
+    attributes:
+      label: How you ran tex2omml
+      options:
+        - CLI
+        - MCP server (Claude, Cursor, ...)
+        - JavaScript / TypeScript API
+  - type: input
+    id: version
+    attributes:
+      label: tex2omml version
+      placeholder: "0.2.1"

@@ -1,0 +1,16 @@
+name: Feature request
+description: A LaTeX package, command, option or workflow you'd like supported
+labels: [enhancement]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What you'd like
+      description: For LaTeX support, include an example equation.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What you're trying to do
+      description: For example, the tool or AI assistant that makes your slides.

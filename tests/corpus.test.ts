@@ -5,10 +5,10 @@ import { assertWellFormed } from "./xml.js";
 
 const corpus = loadCorpus();
 
-describe("physics corpus", () => {
+describe("corpus", () => {
   it("has entries", () => expect(corpus.length).toBeGreaterThan(150));
-  for (const { section, latex, line } of corpus) {
-    it(`${section} L${line}: ${latex.slice(0, 60)}`, () => {
+  for (const { file, section, latex, line } of corpus) {
+    it(`${file} ${section} L${line}: ${latex.slice(0, 60)}`, () => {
       const res = convertLatex(latex);
       assertWellFormed(res.omml);
       expect(res.warnings.filter((w) => w.element === "merror")).toEqual([]);

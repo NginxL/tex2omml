@@ -1,0 +1,25 @@
+# Publishes server.json to the MCP Registry (registry.modelcontextprotocol.io).
+# Run it after the matching version is live on npm: the registry checks that
+# the npm package's "mcpName" matches server.json.
+name: publish-mcp-registry
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the version is on npm
+        run: |
+          v=$(jq -r .version server.json)
+          npm view "tex2omml@$v" mcpName | grep -qx "$(jq -r .name server.json)"
+      - name: Install mcp-publisher
+        run: |
+          curl -sL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish
