@@ -1,0 +1,64 @@
+{
+  "name": "tex2omml",
+  "version": "0.1.0",
+  "description": "LaTeX to native, editable Office equations (OMML) for PowerPoint and Word",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "coverage": "tsx scripts/coverage.ts",
+    "prepublishOnly": "npm run build && npm test",
+    "gallery": "tsx scripts/gallery.ts"
+  },
+  "keywords": [
+    "latex",
+    "omml",
+    "powerpoint",
+    "pptx",
+    "word",
+    "docx",
+    "equation",
+    "math",
+    "office",
+    "mathml",
+    "physics"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.12",
+    "jszip": "^3.10.2",
+    "temml": "^0.14.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "pptxgenjs": "^4.0.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "tex2omml": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mark-yuken/tex2omml.git"
+  },
+  "homepage": "https://github.com/mark-yuken/tex2omml",
+  "bugs": {
+    "url": "https://github.com/mark-yuken/tex2omml/issues"
+  }
+}
