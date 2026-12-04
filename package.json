@@ -51,7 +51,7 @@
     }
   },
   "bin": {
-    "tex2omml": "./dist/cli.js"
+    "tex2omml": "dist/cli.js"
   },
   "files": [
     "dist"
