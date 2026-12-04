@@ -1,7 +1,7 @@
 {
   "name": "tex2omml",
-  "version": "0.1.1",
-  "description": "LaTeX to native, editable Office equations (OMML) for PowerPoint and Word",
+  "version": "0.2.0",
+  "description": "LaTeX to native, editable Office equations (OMML) for PowerPoint and Word, with an MCP server for AI assistants",
   "main": "./dist/index.js",
   "scripts": {
     "build": "tsc",
@@ -21,13 +21,19 @@
     "math",
     "office",
     "mathml",
-    "physics"
+    "physics",
+    "mcp",
+    "mcp-server",
+    "claude",
+    "ai"
   ],
   "license": "MIT",
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@xmldom/xmldom": "^0.9.12",
     "jszip": "^3.10.2",
-    "temml": "^0.14.0"
+    "temml": "^0.14.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

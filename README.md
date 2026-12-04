@@ -21,6 +21,35 @@ tex2omml fills that gap:
 - **Physics-friendly.** Supports the `physics` package (`\dv`, `\pdv`, `\ket`, `\braket`, `\qty`, ...), a subset of `siunitx` (`\SI`, `\si`, `\num`, units and prefixes) and `mhchem` (`\ce`).
 - **Pure JavaScript.** No Office, LaTeX or Pandoc install needed. Runs in Node and the browser.
 
+## Use it with AI assistants (MCP)
+
+tex2omml includes an [MCP](https://modelcontextprotocol.io) server, so Claude and other assistants can put native equations into the decks and documents they make.
+
+Claude Code:
+
+```bash
+claude mcp add tex2omml -- npx -y tex2omml mcp
+```
+
+Claude Desktop, Cursor and other clients (`mcpServers` in the client's config file):
+
+```json
+{
+  "mcpServers": {
+    "tex2omml": { "command": "npx", "args": ["-y", "tex2omml", "mcp"] }
+  }
+}
+```
+
+| Tool | What it does |
+| --- | --- |
+| `convert_office_file` | Turn every `$...$` / `$$...$$` in a .pptx or .docx into native equations |
+| `add_equation_to_slide` | Add a text box with one equation to a slide (position, size, font size, colour, alignment) |
+| `inspect_pptx` | Slide size and each slide's shapes, positions and text, to find free space |
+| `latex_to_omml` | One equation as OMML, or wrapped for a slide or a Word paragraph; also checks that LaTeX parses |
+
+A typical session: the assistant builds a deck with python-pptx or PptxGenJS, writing math as `$...$`, then calls `convert_office_file`. Or it calls `inspect_pptx` and `add_equation_to_slide` to add equations to an existing deck.
+
 ## Install
 
 ```bash
@@ -78,6 +107,8 @@ Like Pandoc, `$5 and $10` is left alone: an opening `$` must not be followed by 
 | `toPptxMath(omml, opts?)` / `toDocxMath(omml, opts?)` | Wrap OMML for a slide or a Word paragraph |
 | `mathmlToOmml(mathml)` | MathML to OMML |
 | `splitMath(text)` | Split text into text and math segments |
+| `insertEquation(bytes, { slide, latex, x?, y?, width?, height?, align? })` | Add an equation text box to a slide |
+| `inspectPptx(bytes)` | Slide size, and shapes with positions and text |
 
 Options: `fontSize` (points), `color` (`"RRGGBB"`), `fallback` (default `true`), `macros` (e.g. `{ "\\R": "\\mathbb{R}" }`), `displayMode`.
 
@@ -99,7 +130,6 @@ Found an equation that converts badly? Please [open an issue](https://github.com
 
 ## Roadmap
 
-- MCP server, so AI assistants can insert native equations into decks and documents
 - Python package
 - OMML → LaTeX
 

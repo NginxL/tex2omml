@@ -57,9 +57,13 @@ export function pptxRunProps(style: MathRunStyle = {}, extraAttrs = "", extraInn
   };
 }
 
+const JC = { left: "left", center: "centerGroup", right: "right" } as const;
+
 export interface PptxMathOptions extends MathRunStyle {
-  /** Wrap in <m:oMathPara> as a centred display equation. Default false. */
+  /** Wrap in <m:oMathPara> as a display equation. Default false. */
   display?: boolean;
+  /** Alignment of a display equation in its paragraph. Default "center". */
+  justify?: "left" | "center" | "right";
 }
 
 /**
@@ -70,7 +74,7 @@ export interface PptxMathOptions extends MathRunStyle {
 export function toPptxMath(omml: string, opts: PptxMathOptions = {}): string {
   const styled = styleRuns(omml, pptxRunProps(opts));
   const body = opts.display
-    ? `<m:oMathPara xmlns:m="${OMML_NS}"><m:oMathParaPr><m:jc m:val="centerGroup"/></m:oMathParaPr>${styled}</m:oMathPara>`
+    ? `<m:oMathPara xmlns:m="${OMML_NS}"><m:oMathParaPr><m:jc m:val="${JC[opts.justify ?? "center"]}"/></m:oMathParaPr>${styled}</m:oMathPara>`
     : styled.replace("<m:oMath>", `<m:oMath xmlns:m="${OMML_NS}">`);
   return `<a14:m xmlns:a14="${A14_NS}">${body}</a14:m>`;
 }

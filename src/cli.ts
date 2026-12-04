@@ -7,6 +7,7 @@ const HELP = `tex2omml: LaTeX to native, editable Office equations
 Usage:
   tex2omml <in.pptx|in.docx> [-o out]   Turn $...$ and $$...$$ in a file into equations
   tex2omml --latex "<tex>" [--inline]   Print the OMML for one equation
+  tex2omml mcp                          Run the MCP server (stdio) for AI assistants
   tex2omml --help
 
 Options:
@@ -57,4 +58,14 @@ function main(argv: string[]): number {
   return 0;
 }
 
-process.exitCode = main(process.argv.slice(2));
+async function runMcp() {
+  const { StdioServerTransport } = await import("@modelcontextprotocol/sdk/server/stdio.js");
+  const { createServer } = await import("./mcp.js");
+  await createServer().connect(new StdioServerTransport());
+}
+
+if (process.argv[2] === "mcp") {
+  runMcp().catch((e: Error) => { process.stderr.write(`error: ${e.message}\n`); process.exit(1); });
+} else {
+  process.exitCode = main(process.argv.slice(2));
+}

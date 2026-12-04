@@ -5,8 +5,8 @@ import { convertLatex, pptxRunProps, docxRunProps, styleRuns, OMML_NS, A14_NS, A
 import type { LatexOptions } from "./latex.js";
 import { escapeXml } from "./mathml.js";
 
-const MC_NS = "http://schemas.openxmlformats.org/markup-compatibility/2006";
-const P_NS = "http://schemas.openxmlformats.org/presentationml/2006/main";
+export const MC_NS = "http://schemas.openxmlformats.org/markup-compatibility/2006";
+export const P_NS = "http://schemas.openxmlformats.org/presentationml/2006/main";
 
 export interface OfficeConvertOptions extends LatexOptions, MathRunStyle {
   /** Keep the LaTeX text as a fallback for apps without Office math (LibreOffice, Google Slides). Default true. */
@@ -21,7 +21,7 @@ export interface OfficeConvertReport {
 type El = Element;
 type Doc = Document;
 
-const elems = (n: Node, ns: string, name: string): El[] =>
+export const elems = (n: Node, ns: string, name: string): El[] =>
   Array.from((n as El).getElementsByTagNameNS(ns, name) as unknown as ArrayLike<El>);
 const children = (n: Node): El[] => {
   const out: El[] = [];
@@ -30,7 +30,7 @@ const children = (n: Node): El[] => {
 };
 
 /** Parse an XML fragment whose prefixes are declared on a wrapper, and import its nodes into `doc`. */
-function fragment(doc: Doc, xml: string): Node[] {
+export function fragment(doc: Doc, xml: string): Node[] {
   const wrapper = `<x xmlns:a="${A_NS}" xmlns:a14="${A14_NS}" xmlns:m="${OMML_NS}" xmlns:w="${W_NS}" xmlns:mc="${MC_NS}" xmlns:p="${P_NS}">${xml}</x>`;
   const frag = new DOMParser().parseFromString(wrapper, "text/xml");
   return children(frag.documentElement!).map((c) => doc.importNode(c, true));
@@ -171,7 +171,7 @@ async function processPptx(zip: JSZip, opts: OfficeConvertOptions, report: Offic
 }
 
 /** Serialize, dropping namespace declarations that repeat the root's (left by importNode). */
-function serialize(doc: Doc): string {
+export function serialize(doc: Doc): string {
   const xml = new XMLSerializer().serializeToString(doc);
   const root = doc.documentElement!;
   const declared = new Map<string, string>();
