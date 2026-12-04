@@ -1,0 +1,47 @@
+% Machine learning and statistics equations.
+% One equation per line. Lines starting with % are comments; "% ==" starts a section.
+% == Linear models and optimization
+\hat{y} = \mathbf{w}^{\top}\mathbf{x} + b
+\operatorname*{arg\,min}_{\mathbf{w}} \frac{1}{N}\sum_{i=1}^{N}\left(y_i - \mathbf{w}^{\top}\mathbf{x}_i\right)^2
+\mathcal{L}_{\mathrm{MSE}} = \frac{1}{N}\sum_{i=1}^{N}\left(y_i - \hat{y}_i\right)^2
+\mathcal{L}_{\mathrm{ridge}} = \mathcal{L}_{\mathrm{MSE}} + \lambda\|\mathbf{w}\|_2^2
+\mathcal{L}_{\mathrm{lasso}} = \mathcal{L}_{\mathrm{MSE}} + \lambda\|\mathbf{w}\|_1
+\theta_{t+1} = \theta_t - \eta\nabla_\theta\mathcal{L}(\theta_t)
+\theta_{t+1} = \theta_t - \frac{\eta}{\sqrt{\hat{v}_t} + \epsilon}\hat{m}_t
+\mathbf{X}^{\top}\mathbf{X}\mathbf{w} = \mathbf{X}^{\top}\mathbf{y}
+% == Classification and neural networks
+\sigma(z) = \frac{1}{1 + e^{-z}}
+\hat{p} = \sigma\left(\mathbf{w}^{\top}\mathbf{x} + b\right)
+\mathcal{L}_{\mathrm{BCE}} = -\frac{1}{N}\sum_{i=1}^{N}\left[y_i\log\hat{p}_i + (1-y_i)\log(1-\hat{p}_i)\right]
+\mathcal{L}_{\mathrm{CE}} = -\frac{1}{N}\sum_{i=1}^{N}\sum_{c=1}^{C}y_{ic}\log\hat{y}_{ic}
+\operatorname{softmax}(\mathbf{z})_i = \frac{e^{z_i}}{\sum_{j=1}^{K}e^{z_j}}
+\operatorname{ReLU}(x) = \max(0,x)
+\operatorname{GELU}(x) = x\Phi(x)
+h^{(\ell+1)} = \sigma\left(W^{(\ell)}h^{(\ell)} + b^{(\ell)}\right)
+\frac{\partial\mathcal{L}}{\partial W^{(\ell)}} = \frac{\partial\mathcal{L}}{\partial z^{(\ell)}}\left(h^{(\ell-1)}\right)^{\top}
+\operatorname{LayerNorm}(x) = \gamma\frac{x-\mu}{\sqrt{\sigma^2+\epsilon}} + \beta
+% == Attention
+\operatorname{Attention}(Q,K,V) = \operatorname{softmax}\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V
+\operatorname{head}_i = \operatorname{Attention}\left(QW_i^Q,KW_i^K,VW_i^V\right)
+\operatorname{MultiHead}(Q,K,V) = \operatorname{Concat}(\operatorname{head}_1,\ldots,\operatorname{head}_h)W^O
+% == Probability and information theory
+P(A\mid B) = \frac{P(B\mid A)P(A)}{P(B)}
+P(y\mid\mathbf{x}) = \frac{P(\mathbf{x}\mid y)P(y)}{\sum_{y'}P(\mathbf{x}\mid y')P(y')}
+\mathcal{N}(x\mid\mu,\sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}}\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)
+\mathbb{E}[X] = \sum_{i=1}^{n}p_i x_i
+\mathbb{E}[X] = \int_{-\infty}^{\infty}x f(x)\,dx
+\operatorname{Var}(X) = \mathbb{E}\left[(X-\mathbb{E}[X])^2\right]
+\operatorname{Cov}(X,Y) = \mathbb{E}\left[(X-\mathbb{E}[X])(Y-\mathbb{E}[Y])\right]
+\rho_{X,Y} = \frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y}
+H(X) = -\sum_{i=1}^{n}p_i\log p_i
+D_{\mathrm{KL}}(P\|Q) = \sum_i P(i)\log\frac{P(i)}{Q(i)}
+\mathcal{L}_{\mathrm{KL}} = \mathbb{E}_{x\sim P}\left[\log\frac{P(x)}{Q(x)}\right]
+% == Norms, evaluation and dimensionality reduction
+\|\mathbf{x}\|_2 = \sqrt{\sum_{i=1}^{n}x_i^2}
+\|\mathbf{x}\|_1 = \sum_{i=1}^{n}|x_i|
+\|\mathbf{x}\|_\infty = \max_i |x_i|
+\operatorname{Precision} = \frac{TP}{TP+FP}
+\operatorname{Recall} = \frac{TP}{TP+FN}
+F_1 = \frac{2\operatorname{Precision}\operatorname{Recall}}{\operatorname{Precision}+\operatorname{Recall}}
+\Sigma = \frac{1}{N}\mathbf{X}_c^{\top}\mathbf{X}_c
+\mathbf{X}\mathbf{v}_k = \lambda_k\mathbf{v}_k
