@@ -1,6 +1,6 @@
 {
   "name": "tex2omml",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "LaTeX to native, editable Office equations (OMML) for PowerPoint and Word",
   "main": "./dist/index.js",
   "scripts": {
