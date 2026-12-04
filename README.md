@@ -54,7 +54,7 @@ A typical session: the assistant builds a deck with python-pptx or PptxGenJS, wr
 
 tex2omml is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.mark-yuken/tex2omml) as `io.github.mark-yuken/tex2omml`, and on [Glama](https://glama.ai/mcp/servers/mark-yuken/tex2omml), where you can browse its tools and quality score and try it in the [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
 
-[![tex2omml MCP server](https://glama.ai/mcp/servers/mark-yuken/tex2omml/badges/card.svg)](https://glama.ai/mcp/servers/mark-yuken/tex2omml)
+[![tex2omml MCP server](https://glama.ai/mcp/servers/mark-yuken/tex2omml/badges/score.svg)](https://glama.ai/mcp/servers/mark-yuken/tex2omml)
 
 ## Install
 
